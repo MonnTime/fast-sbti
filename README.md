@@ -98,9 +98,9 @@ FAST-SBTI/
 └── AGENTS.md     # 开发者指南
 ```
 
-## 线上地址
+## FAST版 线上地址
 
-https://sbti.unun.dev
+https://fasti.buzz/
 
 ## 致谢
 
