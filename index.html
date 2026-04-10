@@ -693,6 +693,12 @@
         </div>
         <div style="padding-top: 2rem; display: flex; flex-direction: column;">
           <span>
+            FAST作者：
+            <a href="https://github.com/MonnTime">MonnTime</a>
+          </span>
+        </div>
+        <div style="padding-top: 2rem; display: flex; flex-direction: column;">
+          <span>
             原作者：
             <a href="https://space.bilibili.com/417038183">B站@蛆肉儿串儿</a>
           </span>
@@ -797,330 +803,363 @@
     // ===== 高质量题库 =====
     // 每个维度2-3题，符合fast.txt标准：简洁、明确、单一维度、快速判断
     const questionPool = [
-      // S1 自尊自信 (2题)
+      // S1 自尊自信 (2题) - 自我价值感与自信程度
       {
         id: 'q_s1_1', dim: 'S1', weight: 3, priority: 8,
-        text: '你认为自己是个有价值的人吗？',
+        text: '【场景：求职面试】面试结束后，面试官说"回去等通知"，你内心的第一反应是？',
         options: [
-          { label: '不太认同', value: 1 },
-          { label: '一般般', value: 2 },
-          { label: '是的', value: 3 }
+          { label: '觉得自己肯定没戏，开始反思哪里表现不好', value: 1 },
+          { label: '有点担心，但觉得还有希望', value: 2 },
+          { label: '感觉一般，无所谓', value: 3 },
+          { label: '觉得自己表现还不错，应该有戏', value: 4 },
+          { label: '完全不在意，能否录用都无所谓', value: 5 }
         ]
       },
       {
         id: 'q_s1_2', dim: 'S1', weight: 2, priority: 5,
-        text: '面对困难时，你对自己的能力有信心吗？',
+        text: '【场景：朋友聚会】朋友当众开玩笑说你"怎么还是单身"，你会？',
         options: [
-          { label: '缺乏信心', value: 1 },
-          { label: '看情况', value: 2 },
-          { label: '有信心', value: 3 }
+          { label: '当场尴尬脚趾抠地，甚至开始反思自己是不是有问题', value: 1 },
+          { label: '有点不爽但能勉强笑笑', value: 2 },
+          { label: '笑着反击回去，心里有点介意', value: 3 },
+          { label: '完全不当回事，自嘲两句就过去了', value: 4 },
+          { label: '反而借此炫耀自己一个人过得多滋润', value: 5 }
         ]
       },
       
-      // S2 自我清晰度 (2题)
+      // S2 自我清晰度 (2题) - 对自己的了解程度
       {
         id: 'q_s2_1', dim: 'S2', weight: 3, priority: 7,
-        text: '你清楚自己真正想要什么吗？',
+        text: '【场景：职业选择】朋友问你"你到底喜欢什么样的工作"，你会？',
         options: [
-          { label: '不清楚', value: 1 },
-          { label: '模糊', value: 2 },
-          { label: '很清楚', value: 3 }
+          { label: '思考半天，发现自己也不太清楚到底想要什么', value: 1 },
+          { label: '能说出一些，但不太确定是不是真正的答案', value: 2 },
+          { label: '能比较清楚地描述自己的想法', value: 3 },
+          { label: '非常清楚自己想要什么，甚至能列出具体条件', value: 4 },
+          { label: '不仅清楚想要什么，还清楚自己不想要什么', value: 5 }
         ]
       },
       {
         id: 'q_s2_2', dim: 'S2', weight: 2, priority: 4,
-        text: '你了解自己的性格特点吗？',
+        text: '【场景：情绪回顾】朋友问你"你觉得自己是个什么样的人"，你会？',
         options: [
-          { label: '不了解', value: 1 },
-          { label: '一般', value: 2 },
-          { label: '了解', value: 3 }
+          { label: '发现自己很难准确描述自己，有点迷茫', value: 1 },
+          { label: '只能说出一些表面特征，不太深入', value: 2 },
+          { label: '能比较准确地描述自己的性格特点', value: 3 },
+          { label: '很清楚自己的优点和缺点，能客观评价', value: 4 },
+          { label: '对自己有非常清晰的认知，包括深层动机', value: 5 }
         ]
       },
       
-      // S3 核心价值 (2题)
+      // S3 核心价值 (2题) - 对你来说真正重要的是什么
       {
         id: 'q_s3_1', dim: 'S3', weight: 3, priority: 6,
-        text: '变得更优秀对你来说重要吗？',
+        text: '【场景：工作选择】一份工作钱多但没成长，另一份钱少但能学东西，你会选？',
         options: [
-          { label: '不重要', value: 1 },
-          { label: '一般', value: 2 },
-          { label: '很重要', value: 3 }
+          { label: '选钱多的，成长不成长无所谓，赚钱最重要', value: 1 },
+          { label: '有点纠结，两者都想要', value: 2 },
+          { label: '看当时的经济状况再做决定', value: 3 },
+          { label: '选能学东西的，成长比钱重要', value: 4 },
+          { label: '一定会选能学东西的，这是原则问题', value: 5 }
         ]
       },
       {
         id: 'q_s3_2', dim: 'S3', weight: 2, priority: 3,
-        text: '别人的看法会影响你的决定吗？',
+        text: '【场景：朋友请求】朋友请你帮忙做一件你不太愿意的事，你会？',
         options: [
-          { label: '经常影响', value: 1 },
-          { label: '偶尔影响', value: 2 },
-          { label: '不太影响', value: 3 }
+          { label: '虽然不情愿但会答应，怕拒绝伤害关系', value: 1 },
+          { label: '内心纠结很久，最后可能答应也可能拒绝', value: 2 },
+          { label: '会认真考虑，权衡后再决定', value: 3 },
+          { label: '会明确表达自己的界限，不愿意就会拒绝', value: 4 },
+          { label: '直接拒绝，遵从自己的内心最重要', value: 5 }
         ]
       },
       
-      // E1 依恋安全感 (2题)
+      // E1 依恋安全感 (2题) - 亲密关系中的安全感
       {
         id: 'q_e1_1', dim: 'E1', weight: 3, priority: 7,
-        text: '在亲密关系中，你经常担心被抛弃吗？',
+        text: '【场景：亲密关系】伴侣说"我需要一些个人空间"，你会？',
         options: [
-          { label: '经常担心', value: 1 },
-          { label: '偶尔', value: 2 },
-          { label: '不担心', value: 3 }
+          { label: '开始不安，怀疑是不是自己做错了什么', value: 1 },
+          { label: '有点担心，但还是试着理解和接受', value: 2 },
+          { label: '尊重对方，但内心有点小疙瘩', value: 3 },
+          { label: '完全理解，觉得这是正常的需求', value: 4 },
+          { label: '反而很高兴，觉得自己也终于有空间了', value: 5 }
         ]
       },
       {
         id: 'q_e1_2', dim: 'E1', weight: 2, priority: 5,
-        text: '对方很久没回消息，你会怎么想？',
+        text: '【场景：消息等待】给喜欢的人发消息，半天没回，你会？',
         options: [
-          { label: '担心ta出事或不爱我了', value: 1 },
-          { label: '有点不安但能接受', value: 2 },
-          { label: 'ta可能在忙', value: 3 }
+          { label: '焦虑得不行，不断看手机，脑补各种可能', value: 1 },
+          { label: '有点担心，但也还能忍得住', value: 2 },
+          { label: '发完就把手机放一边，做自己的事', value: 3 },
+          { label: '完全不担心，知道对方可能在忙', value: 4 },
+          { label: '甚至忘了自己发过消息这回事', value: 5 }
         ]
       },
       
-      // E2 情感投入度 (2题)
+      // E2 情感投入度 (2题) - 在感情中投入多少
       {
         id: 'q_e2_1', dim: 'E2', weight: 3, priority: 6,
-        text: '恋爱时，你会全身心投入吗？',
+        text: '【场景：恋爱初期】刚确定关系一周，你会？',
         options: [
-          { label: '保持距离', value: 1 },
-          { label: '适度投入', value: 2 },
-          { label: '全情投入', value: 3 }
+          { label: '保持距离，不想太快投入，怕受伤', value: 1 },
+          { label: '慢慢接触，给自己留点观察空间', value: 2 },
+          { label: '正常投入，但不会把所有精力放上去', value: 3 },
+          { label: '开始认真投入，会主动关心对方', value: 4 },
+          { label: '完全投入，恨不得每分每秒都在一起', value: 5 }
         ]
       },
       {
         id: 'q_e2_2', dim: 'E2', weight: 2, priority: 4,
-        text: '你对待感情的态度是？',
+        text: '【场景：感情受挫】这段感情让你很受伤，你会？',
         options: [
-          { label: '随缘，不强求', value: 1 },
-          { label: '认真但不执着', value: 2 },
-          { label: '非常认真', value: 3 }
+          { label: '立即分手止损，迅速撤离', value: 1 },
+          { label: '内心挣扎，犹豫要不要继续', value: 2 },
+          { label: '尝试沟通，看看能否解决问题', value: 3 },
+          { label: '会努力挽回，舍不得轻易放弃', value: 4 },
+          { label: '即使受伤也愿意继续付出相信对方', value: 5 }
         ]
       },
       
-      // E3 边界与依赖 (2题)
+      // E3 边界与依赖 (2题) - 需要多少独立空间
       {
         id: 'q_e3_1', dim: 'E3', weight: 3, priority: 5,
-        text: '在关系中，你需要独立空间吗？',
+        text: '【场景：相处模式】理想的亲密关系是？',
         options: [
-          { label: '喜欢黏在一起', value: 1 },
-          { label: '适度空间', value: 2 },
-          { label: '很需要', value: 3 }
+          { label: '希望天天黏在一起，一刻也不分开', value: 1 },
+          { label: '可以经常在一起，但也需要有独处时间', value: 2 },
+          { label: '一半时间在一起，一半时间各自独立', value: 3 },
+          { label: '需要较多独立空间，适度保持距离', value: 4 },
+          { label: '追求相对独立的生活，保持边界感', value: 5 }
         ]
       },
       {
         id: 'q_e3_2', dim: 'E3', weight: 2, priority: 3,
-        text: '对方很黏人，你的感觉是？',
+        text: '【场景：被过度关心】妈妈每隔一小时打电话问你"在干嘛"，你会？',
         options: [
-          { label: '很开心', value: 1 },
-          { label: '还好', value: 2 },
-          { label: '有点压力', value: 3 }
+          { label: '很甜蜜，有人关心的感觉很好', value: 1 },
+          { label: '有点烦但能接受，毕竟是关心自己', value: 2 },
+          { label: '会接但告诉妈妈不用这么频繁', value: 3 },
+          { label: '明确表达需要个人空间，不要这样', value: 4 },
+          { label: '直接不接或关机，需要绝对自由', value: 5 }
         ]
       },
       
-      // A1 世界观倾向 (2题)
+      // A1 世界观倾向 (2题) - 对人性的基本信任
       {
         id: 'q_a1_1', dim: 'A1', weight: 3, priority: 6,
-        text: '你认为大多数人本质上是善良的吗？',
+        text: '【场景：街头求助】路上有人问你"可以借我点钱回家吗"，你会？',
         options: [
-          { label: '不是', value: 1 },
-          { label: '不确定', value: 2 },
-          { label: '是的', value: 3 }
+          { label: '一定是骗子，直接走开', value: 1 },
+          { label: '怀疑但有点于心不足，会观察一下', value: 2 },
+          { label: '半信半疑，可能给一点点', value: 3 },
+          { label: '愿意帮忙，觉得能帮一点是一点', value: 4 },
+          { label: '完全相信真的会帮助，会给较多钱', value: 5 }
         ]
       },
       {
         id: 'q_a1_2', dim: 'A1', weight: 2, priority: 4,
-        text: '遇到陌生人求助，你的第一反应是？',
+        text: '【场景：新闻事件】看到一条"员工举报公司反被开除"的新闻，你会？',
         options: [
-          { label: '保持警惕', value: 1 },
-          { label: '观察情况', value: 2 },
-          { label: '愿意帮忙', value: 3 }
+          { label: '肯定是员工的错，不然为什么会开除', value: 1 },
+          { label: '觉得双方可能都有问题', value: 2 },
+          { label: '保持中立，等更多证据再说', value: 3 },
+          { label: '同情员工，怀疑公司有问题', value: 4 },
+          { label: '完全站员工这边，资本家都不是好东西', value: 5 }
         ]
       },
       
-      // A2 规则与灵活度 (2题)
+      // A2 规则与灵活度 (2题) - 对规则的态度
       {
         id: 'q_a2_1', dim: 'A2', weight: 3, priority: 5,
-        text: '你喜欢按规则做事吗？',
+        text: '【场景：插队行为】排队时有人插队到你前面，你会？',
         options: [
-          { label: '不喜欢', value: 1 },
-          { label: '看情况', value: 2 },
-          { label: '喜欢', value: 3 }
+          { label: '当作没看见，不想惹事', value: 1 },
+          { label: '心里不爽但不会说什么', value: 2 },
+          { label: '低声提醒一下这是插队', value: 3 },
+          { label: '直接指出并要求对方排队', value: 4 },
+          { label: '据理力争，甚至可能吵起来', value: 5 }
         ]
       },
       {
         id: 'q_a2_2', dim: 'A2', weight: 2, priority: 3,
-        text: '遇到不合理的规定，你会？',
+        text: '【场景：规则例外】明知道这样做不符合规定，但大家都这么做，你会？',
         options: [
-          { label: '直接打破', value: 1 },
-          { label: '变通处理', value: 2 },
-          { label: '遵守规则', value: 3 }
+          { label: '跟着做，既然大家 都这样我也这样', value: 1 },
+          { label: '有点犹豫，但最后还是会做', value: 2 },
+          { label: '看情况，如果没有后果就做', value: 3 },
+          { label: '坚持不做，不想违反规则', value: 4 },
+          { label: '不仅不做，还会劝阻别人', value: 5 }
         ]
       },
       
-      // A3 人生意义感 (2题)
+      // A3 人生意义感 (2题) - 对生活意义的感知
       {
         id: 'q_a3_1', dim: 'A3', weight: 3, priority: 6,
-        text: '你做事通常有明确目标吗？',
+        text: '【场景：日常困惑】深夜失眠时，你会？',
         options: [
-          { label: '没有', value: 1 },
-          { label: '有时有', value: 2 },
-          { label: '通常有', value: 3 }
+          { label: '怀疑人生，觉得每天重复没什么意义', value: 1 },
+          { label: '偶尔会有这种想法，但很快会睡着', value: 2 },
+          { label: '想一些有的没的，但不会太深入', value: 3 },
+          { label: '会思考但能接受这种不确定性', value: 4 },
+          { label: '觉得生活很有意义，每天都很充实', value: 5 }
         ]
       },
       {
         id: 'q_a3_2', dim: 'A3', weight: 2, priority: 4,
-        text: '你觉得人生有意义吗？',
+        text: '【场景：新年目标】新的一年，你会有明确的目标吗？',
         options: [
-          { label: '没什么意义', value: 1 },
-          { label: '不确定', value: 2 },
-          { label: '有意义', value: 3 }
+          { label: '做不做都一样，立不立目标无所谓', value: 1 },
+          { label: '会想想但不会认真做计划', value: 2 },
+          { label: '会有大致方向，但不具体', value: 3 },
+          { label: '会认真列目标并努力实现', value: 4 },
+          { label: '不仅有目标，还有详细的执行计划', value: 5 }
         ]
       },
       
-      // Ac1 动机导向 (2题)
+      // Ac1 动机导向 (2题) - 避免风险还是追求成就
       {
         id: 'q_ac1_1', dim: 'Ac1', weight: 3, priority: 5,
-        text: '你做事主要是为了？',
+        text: '【场景：投资选择】朋友介绍一个高收益但有风险的投资，你会？',
         options: [
-          { label: '避免风险', value: 1 },
-          { label: '两者都有', value: 2 },
-          { label: '追求成果', value: 3 }
+          { label: '完全拒绝，风险大于收益的事情不做', value: 1 },
+          { label: '很犹豫，需要考虑很久', value: 2 },
+          { label: '可能会拿出一小部分试试水', value: 3 },
+          { label: '评估后觉得可行就会投入', value: 4 },
+          { label: '高风险高收益，值得冒险尝试', value: 5 }
         ]
       },
       {
         id: 'q_ac1_2', dim: 'Ac1', weight: 2, priority: 3,
-        text: '面对挑战，你更倾向于？',
+        text: '【场景：工作机会】现在的工作安稳但没发展，新工作有挑战但可能不稳定，你会？',
         options: [
-          { label: '谨慎观望', value: 1 },
-          { label: '评估后行动', value: 2 },
-          { label: '主动出击', value: 3 }
+          { label: '绝对不跳，稳定性最重要', value: 1 },
+          { label: '会很纠结，权衡很久', value: 2 },
+          { label: '看新工作的发展前景再决定', value: 3 },
+          { label: '愿意冒险，追求更好的发展', value: 4 },
+          { label: '一定会跳，安稳的工作没有意义', value: 5 }
         ]
       },
       
-      // Ac2 决策风格 (2题)
+      // Ac2 决策风格 (2题) - 做决定的速度
       {
         id: 'q_ac2_1', dim: 'Ac2', weight: 3, priority: 6,
-        text: '你做决定快吗？',
+        text: '【场景：餐厅点菜】服务员等你点餐，你会？',
         options: [
-          { label: '很慢', value: 1 },
-          { label: '一般', value: 2 },
-          { label: '很快', value: 3 }
+          { label: '看半天拿不定注意，最后说"都可以"', value: 1 },
+          { label: '会思考一阵才能决定', value: 2 },
+          { label: '稍微想一下就能决定', value: 3 },
+          { label: '很快就能决定，甚至提前想好', value: 4 },
+          { label: '完全不犹豫，直接说出选择', value: 5 }
         ]
       },
       {
         id: 'q_ac2_2', dim: 'Ac2', weight: 2, priority: 4,
-        text: '做选择时，你会？',
+        text: '【场景：购物决定】看到一个很喜欢但有点贵的东西，你会？',
         options: [
-          { label: '反复纠结', value: 1 },
-          { label: '适度思考', value: 2 },
-          { label: '快速决定', value: 3 }
-        ]
-      },
-      {
-        id: 'q20', dim: 'Ac1',
-        text: '你因便秘坐在马桶上（已长达30分钟），拉不出很难受。此时你更像',
-        options: [
-          { label: '再坐三十分钟看看，说不定就有了。', value: 1 },
-          { label: '用力拍打自己的屁股并说：“死屁股，快拉啊！”', value: 2 },
-          { label: '使用开塞露，快点拉出来才好。', value: 3 }
-        ]
-      },
-      {
-        id: 'q21', dim: 'Ac2',
-        text: '我做决定比较果断，不喜欢犹豫',
-        options: [
-          { label: '不认同', value: 1 },
-          { label: '中立', value: 2 },
-          { label: '认同', value: 3 }
-        ]
-      },
-      {
-        id: 'q22', dim: 'Ac2',
-        text: '此题没有题目，请盲选',
-        options: [
-          { label: '反复思考后感觉应该选A？', value: 1 },
-          { label: '啊，要不选B？', value: 2 },
-          { label: '不会就选C？', value: 3 }
+          { label: '纠结很久，最后可能买也可能不买', value: 1 },
+          { label: '会思考是否值得，反复权衡', value: 2 },
+          { label: '想想就做决定，不会太纠结', value: 3 },
+          { label: '喜欢就买，不犹豫太多', value: 4 },
+          { label: '看上了就直接买，没有选择困难', value: 5 }
         ]
       },
       
-      // Ac3 执行模式 (2题)
+      // Ac3 执行模式 (2题) - 执行力和行动力
       {
         id: 'q_ac3_1', dim: 'Ac3', weight: 3, priority: 7,
-        text: '你的执行力如何？',
+        text: '【场景：周末计划】周末有个待办事项清单，你会？',
         options: [
-          { label: '拖延症严重', value: 1 },
-          { label: '一般', value: 2 },
-          { label: '执行力强', value: 3 }
+          { label: '能拖就拖，最后可能一件都不做', value: 1 },
+          { label: '想做但会找借口推迟', value: 2 },
+          { label: '看状态，状态好就做，不好就拖延', value: 3 },
+          { label: '会开始做但可能做不完', value: 4 },
+          { label: '一定会全部完成，甚至超额完成', value: 5 }
         ]
       },
       {
         id: 'q_ac3_2', dim: 'Ac3', weight: 2, priority: 4,
-        text: '有计划时，你通常能完成吗？',
+        text: '【场景： deadline】收到通知"后天是最后截止日期"，你会？',
         options: [
-          { label: '经常完不成', value: 1 },
-          { label: '有时能完成', value: 2 },
-          { label: '基本能完成', value: 3 }
+          { label: '不到最后一刻绝对不做', value: 1 },
+          { label: '开始焦虑但还是能拖则拖', value: 2 },
+          { label: '会开始规划但不会马上做', value: 3 },
+          { label: '会尽快开始，留出提前量', value: 4 },
+          { label: '立即开始，绝不拖延到最后一刻', value: 5 }
         ]
       },
       
-      // So1 社交主动性 (2题)
+      // So1 社交主动性 (2题) - 是否主动社交
       {
         id: 'q_so1_1', dim: 'So1', weight: 3, priority: 6,
-        text: '你会主动认识新朋友吗？',
+        text: '【场景：社交场合】参加一个全是陌生人的聚会，你会？',
         options: [
-          { label: '不会', value: 1 },
-          { label: '偶尔', value: 2 },
-          { label: '经常', value: 3 }
+          { label: '躲角落等人来搭话，绝对不主动', value: 1 },
+          { label: '等人来搭话，但如果没人就自己待着', value: 2 },
+          { label: '会观察，如果有合适的可以聊一聊', value: 3 },
+          { label: '会主动认识一些新朋友', value: 4 },
+          { label: '非常主动，完全变成聚会焦点', value: 5 }
         ]
       },
       {
         id: 'q_so1_2', dim: 'So1', weight: 2, priority: 3,
-        text: '在聚会上，你通常？',
+        text: '【场景：加微信】遇到一个想认识的人，你会主动加微信吗？',
         options: [
-          { label: '安静待着', value: 1 },
-          { label: '有人聊就聊', value: 2 },
-          { label: '主动社交', value: 3 }
+          { label: '绝对不可能，太尴尬了', value: 1 },
+          { label: '内心想加但不敢，最后可能放弃', value: 2 },
+          { label: '犹豫之后可能会尝试', value: 3 },
+          { label: '觉得有趣就会主动去加', value: 4 },
+          { label: '完全没问题，直接上去搭话要联系方式', value: 5 }
         ]
       },
       
-      // So2 人际边界感 (2题)
+      // So2 人际边界感 (2题) - 对人际边界的态度
       {
         id: 'q_so2_1', dim: 'So2', weight: 3, priority: 5,
-        text: '你重视人际边界吗？',
+        text: '【场景：私人时间】正在休息，朋友突然打电话要来找你玩，你会？',
         options: [
-          { label: '喜欢亲密', value: 1 },
-          { label: '适度', value: 2 },
-          { label: '很重视', value: 3 }
+          { label: '非常开心有人陪，立刻答应', value: 1 },
+          { label: '虽然有点突然但会接受', value: 2 },
+          { label: '会问什么事，再决定见不见', value: 3 },
+          { label: '会拒绝，说明自己在休息', value: 4 },
+          { label: '直接不接电话，这是私人时间', value: 5 }
         ]
       },
       {
         id: 'q_so2_2', dim: 'So2', weight: 2, priority: 3,
-        text: '和朋友相处，你更喜欢？',
+        text: '【场景：隐私边界】朋友未经同意看了你的手机，你会？',
         options: [
-          { label: '亲密无间', value: 1 },
-          { label: '亲疏适度', value: 2 },
-          { label: '保持距离', value: 3 }
+          { label: '完全不在意，朋友之间不需要隐私', value: 1 },
+          { label: '有点不舒服但不会说什么', value: 2 },
+          { label: '会提醒对方下次不要这样', value: 3 },
+          { label: '会很严肃地表达不满', value: 4 },
+          { label: '这是原则问题，可能会发脾气', value: 5 }
         ]
       },
       
-      // So3 表达与真实度 (2题)
+      // So3 群居独处 (2题) - 喜欢独处还是群居
       {
-        id: 'q_so3_1', dim: 'So3', weight: 3, priority: 4,
-        text: '你在不同人面前表现一致吗？',
+        id: 'q_so3_1', dim: 'So3', weight: 3, priority: 6,
+        text: '【场景：周末安排】理想的周末是？',
         options: [
-          { label: '基本一致', value: 1 },
-          { label: '有些不同', value: 2 },
-          { label: '很不一样', value: 3 }
+          { label: '必须和朋友一起玩，独自会无聊死', value: 1 },
+          { label: '大部分时间想和朋友在一起', value: 2 },
+          { label: '一半时间和朋友玩，一半时间独处', value: 3 },
+          { label: '大部分时间想独处，偶尔社交', value: 4 },
+          { label: '完全享受独处，一个人最舒服', value: 5 }
         ]
       },
       {
-        id: 'q_so3_2', dim: 'So3', weight: 2, priority: 2,
-        text: '你会隐藏真实想法吗？',
+        id: 'q_so3_2', dim: 'So3', weight: 2, priority: 4,
+        text: '【场景：午餐选择】中午吃饭，你会？',
         options: [
-          { label: '很少', value: 1 },
-          { label: '有时', value: 2 },
-          { label: '经常', value: 3 }
+          { label: '一定要找人一起吃，一个人不好意思', value: 1 },
+          { label: '找人一起吃，如果没有就自己吃', value: 2 },
+          { label: '都可以，有时候喜欢一个人有时候喜欢热闹', value: 3 },
+          { label: '更喜欢一个人吃，比较自在', value: 4 },
+          { label: '坚决一个人吃，享受独处时光', value: 5 }
         ]
       }
     ];
@@ -1538,7 +1577,8 @@
       totalQuestions: 0,         // 总题数（动态调整）
       minQuestions: 10,          // 最少题数
       maxQuestions: 18,          // 最多题数
-      previewMode: false
+      previewMode: false,
+      returningFromPrev: false   // 回看模式标记
     };
 
     // 初始化维度得分和统计
@@ -1678,7 +1718,7 @@
         <div class="question-title">${currentQ.text}</div>
         <div class="options">
           ${currentQ.options.map((opt, i) => {
-            const code = ['A', 'B', 'C'][i] || String(i + 1);
+            const code = String(i + 1);
             const checked = app.answers[currentQ.id] === opt.value ? 'checked' : '';
             return `
               <label class="option">
@@ -1695,6 +1735,13 @@
       // 绑定选项点击事件
       questionList.querySelectorAll('input[type="radio"]').forEach(input => {
         input.addEventListener('change', handleAnswerSelect);
+        // 绑定点击事件：点击已选中选项也可前进
+        input.addEventListener('click', function() {
+          if (app.returningFromPrev && app.answers[currentQ.id] === Number(this.value)) {
+            app.returningFromPrev = false;
+            moveToNextQuestion();
+          }
+        });
       });
 
       updateProgress();
@@ -1748,10 +1795,11 @@
 
       // 延迟跳转到下一题（让用户看到选中效果）
       setTimeout(() => {
-        // 如果当前题未答过或者已经答到最后，才自动跳转
+        // 如果当前题未答过 或者 处于回看模式，自动跳转下一题
         const isAtCurrentPosition = app.currentQuestionIndex === app.questionSequence.findIndex(q => q.id === name);
         
-        if (!wasAnswered && isAtCurrentPosition) {
+        if ((!wasAnswered || app.returningFromPrev) && isAtCurrentPosition) {
+          app.returningFromPrev = false;  // 清除回看标记
           moveToNextQuestion();
         } else {
           // 只更新进度
@@ -1780,6 +1828,7 @@
     function moveToPreviousQuestion() {
       if (app.currentQuestionIndex > 0) {
         app.currentQuestionIndex--;
+        app.returningFromPrev = true;
         renderCurrentQuestion();
       }
     }
@@ -1851,10 +1900,10 @@
         const count = app.answeredDimensions[dim] || 1;
         const avgScore = score / count;
         
-        // 根据平均分转换为等级
-        if (avgScore <= 1.5) {
+        // 根据平均分转换为等级 (5选项: 1-5)
+        if (avgScore <= 2) {
           levels[dim] = 'L';
-        } else if (avgScore <= 2.5) {
+        } else if (avgScore <= 3.5) {
           levels[dim] = 'M';
         } else {
           levels[dim] = 'H';
@@ -1871,7 +1920,7 @@
           distance += diff;
           if (diff === 0) exact += 1;
         }
-        const similarity = Math.max(0, Math.round((1 - distance / 30) * 100));
+        const similarity = Math.max(0, Math.round((1 - distance / 60) * 100));
         return { ...type, ...TYPE_LIBRARY[type.code], distance, exact, similarity };
       }).sort((a, b) => {
         if (a.distance !== b.distance) return a.distance - b.distance;
