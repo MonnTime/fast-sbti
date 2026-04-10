@@ -1536,8 +1536,8 @@
       dimensionScores: {},       // 维度得分
       answeredDimensions: {},    // 已答题的维度及题数
       totalQuestions: 0,         // 总题数（动态调整）
-      minQuestions: 12,          // 最少题数
-      maxQuestions: 20,          // 最多题数
+      minQuestions: 10,          // 最少题数
+      maxQuestions: 18,          // 最多题数
       previewMode: false
     };
 
@@ -1609,8 +1609,8 @@
       );
       const maxUncertainty = Math.max(...uncertainties);
 
-      // 如果最高不确定性 > 0.3，继续提问
-      return maxUncertainty > 0.3;
+      // 如果最高不确定性 > 0.35，继续提问
+      return maxUncertainty > 0.35;
     }
 
     const screens = {
